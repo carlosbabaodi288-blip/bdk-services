@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BDK SERVICES : lavage de motos, entretien et nettoyage professionnel.">
+    <title>BDK SERVICES | L'entretien en toute confiance</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="home-page">
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="notifications">
+    {% for category, message in messages %}
+    <p class="notification {{ category }}">{{ message }}</p>
+    {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+
+<header class="main-header">
+    <a href="/" class="brand">
+        <span class="brand-mark">BDK</span>
+        <span class="brand-name">
+            <strong>BDK SERVICES</strong>
+            <small>ENTRETIEN & PROPRETÉ</small>
+        </span>
+    </a>
+
+    <nav class="main-nav">
+        <a href="#accueil">Accueil</a>
+        <a href="#prestations">Nos services</a>
+        <a href="#entreprise">À propos</a>
+        <a href="#actualites">Actualités</a>
+    </nav>
+
+    <a href="#compte" class="header-cta">Espace client ↗</a>
+</header>
+
+<main>
+
+    <!-- GRANDE SECTION D'ACCUEIL -->
+
+    <section class="modern-hero" id="accueil">
+
+        <div class="hero-copy">
+            <span class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                BIENVENUE CHEZ BDK SERVICES
+            </span>
+
+            <h1>
+                La propreté<br>
+                est notre <em>engagement.</em>
+            </h1>
+
+            <p>
+                Des prestations d'entretien et de nettoyage
+                réalisées avec sérieux, soin et professionnalisme.
+                Nous prenons soin de vos espaces et de vos motos.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#compte" class="primary-action">
+                    Demander une prestation <span>↗</span>
+                </a>
+                <a href="#prestations" class="text-action">
+                    Découvrir nos services →
+                </a>
+            </div>
+
+            <div class="hero-note">
+                <span class="note-line"></span>
+                UN SERVICE SÉRIEUX. UN TRAVAIL SOIGNÉ.
+            </div>
+        </div>
+
+        <div class="hero-photo">
+            <img
+                src="{{ url_for('static', filename='lavage-moto.jpg') }}"
+                alt="Lavage et entretien de moto"
+            >
+            <div class="photo-caption">
+                <span>BDK SERVICES</span>
+                <strong>Le soin du détail.</strong>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- BANDEAU -->
+
+    <section class="trust-strip">
+        <div>
+            <span>01</span>
+            <strong>Professionnalisme</strong>
+        </div>
+        <div>
+            <span>02</span>
+            <strong>Soin et attention</strong>
+        </div>
+        <div>
+            <span>03</span>
+            <strong>Satisfaction client</strong>
+        </div>
+    </section>
+
+
+    <!-- PRESTATIONS -->
+
+    <section class="modern-services" id="prestations">
+
+        <div class="section-intro">
+            <div>
+                <span class="eyebrow">NOS DOMAINES D'INTERVENTION</span>
+                <h2>Des services pensés<br>pour vos besoins.</h2>
+            </div>
+
+            <p>
+                BDK SERVICES vous accompagne avec des solutions
+                d'entretien et de nettoyage adaptées à vos attentes.
+            </p>
+        </div>
+
+        <div class="modern-service-grid">
+
+            {% if prestations %}
+
+                {% for prestation in prestations %}
+                <article class="modern-service-card">
+                    <span class="service-number">
+                        SERVICE {{ "%02d"|format(loop.index) }}
+                    </span>
+
+                    <h3>{{ prestation.nom }}</h3>
+
+                    <p>
+                        {{ prestation.description or
+                        'Une prestation réalisée avec attention et professionnalisme.' }}
+                    </p>
+
+                    {% if prestation.prix %}
+                    <strong class="service-price">{{ prestation.prix }}</strong>
+                    {% endif %}
+
+                    <a href="#compte">Demander ce service ↗</a>
+                </article>
+                {% endfor %}
+
+            {% else %}
+
+                <article class="modern-service-card">
+                    <span class="service-number">SERVICE 01</span>
+                    <h3>Lavage de motos</h3>
+                    <p>
+                        Nettoyage et entretien de vos motos
+                        pour leur redonner propreté et éclat.
+                    </p>
+                    <a href="#compte">Demander ce service ↗</a>
+                </article>
+
+                <article class="modern-service-card">
+                    <span class="service-number">SERVICE 02</span>
+                    <h3>Agents d'entretien</h3>
+                    <p>
+                        Des prestations d'entretien pour garder
+                        vos espaces propres et accueillants.
+                    </p>
+                    <a href="#compte">Demander ce service ↗</a>
+                </article>
+
+                <article class="modern-service-card">
+                    <span class="service-number">SERVICE 03</span>
+                    <h3>Nettoyage de locaux</h3>
+                    <p>
+                        Des solutions de nettoyage adaptées
+                        aux particuliers et aux professionnels.
+                    </p>
+                    <a href="#compte">Demander ce service ↗</a>
+                </article>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <!-- PRESENTATION -->
+
+    <section class="about-section" id="entreprise">
+
+        <div class="about-content">
+            <span class="eyebrow">QUI SOMMES-NOUS ?</span>
+
+            <h2>Votre partenaire<br>pour un environnement propre.</h2>
+
+            <p>
+                Chez BDK SERVICES, nous accordons une importance
+                particulière à la qualité du travail et à la satisfaction
+                de chaque client.
+            </p>
+
+            <p>
+                Notre objectif est simple : vous proposer des services
+                fiables, accessibles et réalisés avec sérieux.
+            </p>
+
+            <a href="#compte" class="primary-action">
+                Nous contacter <span>↗</span>
+            </a>
+        </div>
+
+        <div class="about-decoration">
+            <span class="about-big-letters">BDK</span>
+            <span class="about-small-text">ENGAGEMENT · QUALITÉ · SERVICE</span>
+        </div>
+
+    </section>
+
+
+    <!-- ACTUALITES -->
+
+    <section class="modern-news" id="actualites">
+
+        <div class="section-intro">
+            <div>
+                <span class="eyebrow">LA VIE DE NOTRE ENTREPRISE</span>
+                <h2>Nos actualités.</h2>
+            </div>
+
+            <p>
+                Retrouvez ici les annonces, informations et nouveautés
+                publiées par BDK SERVICES.
+            </p>
+        </div>
+
+        <div class="news-list">
+
+            {% for publication in publications %}
+            <article class="news-item">
+                <span class="news-date">{{ publication.date_publication }}</span>
+                <div>
+                    <h3>{{ publication.titre }}</h3>
+                    <p>{{ publication.contenu }}</p>
+                </div>
+            </article>
+            {% else %}
+            <p class="news-empty">
+                Nos prochaines actualités seront bientôt disponibles.
+            </p>
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- ESPACE CLIENT -->
+
+    <section class="modern-account" id="compte">
+
+        <div class="account-heading">
+            <span class="eyebrow">VOTRE ESPACE PERSONNEL</span>
+            <h2>Travaillons ensemble.</h2>
+            <p>
+                Créez votre compte pour demander nos prestations
+                et suivre vos échanges avec BDK SERVICES.
+            </p>
+        </div>
+
+        <div class="modern-account-grid">
+
+            <div class="modern-form-card">
+                <span class="form-number">01 / NOUVEAU CLIENT</span>
+                <h3>Créer mon compte</h3>
+                <p>Rejoignez notre espace client.</p>
+
+                <form action="{{ url_for('inscription') }}" method="POST">
+
+                    <label>Nom complet</label>
+                    <input type="text" name="nom" placeholder="Votre nom" required>
+
+                    <label>Téléphone</label>
+                    <input type="tel" name="telephone" placeholder="Votre numéro" required>
+
+                    <label>Adresse e-mail</label>
+                    <input type="email" name="email" placeholder="Votre adresse e-mail" required>
+
+                    <label>Mot de passe</label>
+                    <div class="modern-password">
+                        <input type="password" name="password" id="registerPassword"
+                               minlength="8" placeholder="8 caractères minimum" required>
+                        <button type="button" onclick="togglePassword('registerPassword', this)">
+                            Afficher
+                        </button>
+                    </div>
+
+                    <button type="submit" class="primary-action form-submit">
+                        Créer mon compte ↗
+                    </button>
+
+                </form>
+            </div>
+
+
+            <div class="modern-form-card login-card">
+                <span class="form-number">02 / CLIENT EXISTANT</span>
+                <h3>Heureux de vous revoir.</h3>
+                <p>Connectez-vous à votre espace personnel.</p>
+
+                <form action="{{ url_for('connexion') }}" method="POST">
+
+                    <label>Adresse e-mail</label>
+                    <input type="email" name="email" placeholder="Votre adresse e-mail" required>
+
+                    <label>Mot de passe</label>
+                    <div class="modern-password">
+                        <input type="password" name="password" id="loginPassword"
+                               placeholder="Votre mot de passe" required>
+                        <button type="button" onclick="togglePassword('loginPassword', this)">
+                            Afficher
+                        </button>
+                    </div>
+
+                    <a href="#forgot" class="modern-forgot">
+                        Mot de passe oublié ?
+                    </a>
+
+                    <button type="submit" class="primary-action form-submit">
+                        Me connecter ↗
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+
+
+        <div class="modern-forgot-card" id="forgot">
+            <h3>Vous avez oublié votre mot de passe ?</h3>
+            <p>Indiquez votre adresse e-mail pour recevoir un lien de récupération.</p>
+
+            <form action="{{ url_for('mot_de_passe_oublie') }}" method="POST">
+                <input type="email" name="email"
+                       placeholder="Votre adresse e-mail" required>
+
+                <button type="submit" class="primary-action">
+                    Recevoir le lien ↗
+                </button>
+            </form>
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT FINAL -->
+
+    <section class="final-contact">
+        <span class="eyebrow">BDK SERVICES</span>
+        <h2>La qualité commence<br>par le sérieux.</h2>
+        <a href="#compte" class="light-action">Rejoindre notre espace client ↗</a>
+    </section>
+
+</main>
+
+
+<footer class="modern-footer">
+    <a href="/" class="brand footer-brand">
+        <span class="brand-mark">BDK</span>
+        <span class="brand-name">
+            <strong>BDK SERVICES</strong>
+            <small>ENTRETIEN & PROPRETÉ</small>
+        </span>
+    </a>
+
+    <p>Votre satisfaction, notre priorité.</p>
+    <small>© 2026 BDK SERVICES. Tous droits réservés.</small>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<img src="{{ url_for('static', filename='images/WhatsApp Image 2026-12-21 at 22.56.54.jpeg') }}" alt="Lavage et entretien de moto">
+</body>
+</html>
