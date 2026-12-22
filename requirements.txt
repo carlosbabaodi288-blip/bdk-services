@@ -1,0 +1,5 @@
+flask
+gunicorn
+werkzeug
+itsdangerous
+psycopg2-binary
