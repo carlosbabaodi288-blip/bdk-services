@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mon espace client | BDK SERVICES</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">
+        <span class="logo-icon">BDK</span>
+        <div>
+            <h2>BDK SERVICES</h2>
+            <small>Espace client</small>
+        </div>
+    </div>
+
+    <a href="{{ url_for('deconnexion') }}" class="btn-header">
+        Déconnexion
+    </a>
+</header>
+
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="notifications">
+            {% for category, message in messages %}
+                <p class="notification {{ category }}">{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+
+<main class="client-dashboard">
+
+    <section class="welcome-section">
+
+        <span>ESPACE PERSONNEL</span>
+
+        <h1>Bienvenue, {{ session.get('client_nom', 'Client') }} !</h1>
+
+        <p>
+            Retrouvez vos prestations, vos demandes
+            et partagez votre expérience avec BDK SERVICES.
+        </p>
+
+    </section>
+
+
+    <!-- DEMANDER UN SERVICE -->
+
+    <section class="dashboard-card">
+
+        <h2>Demander une prestation</h2>
+
+        <p>
+            Vous avez besoin de nos services ?
+            Envoyez-nous votre demande.
+        </p>
+
+        <form action="{{ url_for('demande') }}" method="POST">
+
+            <label>Choisissez une prestation</label>
+
+            <select name="prestation" required>
+                <option value="">Sélectionner une prestation</option>
+                <option value="Lavage de motos">Lavage de motos</option>
+                <option value="Entretien des locaux">Entretien des locaux</option>
+                <option value="Nettoyage">Nettoyage</option>
+                <option value="Autre prestation">Autre prestation</option>
+            </select>
+
+            <label>Précisions sur votre demande</label>
+
+            <textarea name="details" rows="4"
+                      placeholder="Expliquez-nous votre besoin..."></textarea>
+
+            <button type="submit" class="btn-primary">
+                Envoyer ma demande
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- HISTORIQUE DES DEMANDES -->
+
+    <section class="dashboard-card">
+
+        <h2>Mes demandes</h2>
+
+        {% if demandes %}
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Prestation</th>
+                            <th>Détails</th>
+                            <th>Statut</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for demande in demandes %}
+
+                            <tr>
+                                <td>{{ demande.prestation }}</td>
+                                <td>{{ demande.details or 'Aucun détail' }}</td>
+                                <td>
+                                    <span class="status">
+                                        {{ demande.statut }}
+                                    </span>
+                                </td>
+                                <td>{{ demande.date_demande }}</td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <p class="empty-message">
+                Vous n'avez pas encore effectué de demande.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- DONNER SON AVIS -->
+
+    <section class="dashboard-card review-card">
+
+        <span class="review-label">VOTRE OPINION COMPTE</span>
+
+        <h2>Comment s'est passée votre expérience ?</h2>
+
+        <p>
+            Après notre intervention, donnez-nous votre appréciation.
+            Vos remarques nous aideront à améliorer nos services.
+        </p>
+
+        <form action="{{ url_for('donner_avis') }}" method="POST">
+
+            <label>Votre note</label>
+
+            <select name="note" required>
+                <option value="">Choisir une note</option>
+                <option value="5">★★★★★ - Excellent</option>
+                <option value="4">★★★★ - Très bien</option>
+                <option value="3">★★★ - Bien</option>
+                <option value="2">★★ - Passable</option>
+                <option value="1">★ - À améliorer</option>
+            </select>
+
+            <label>Votre commentaire ou suggestion</label>
+
+            <textarea name="commentaire" rows="5"
+                      placeholder="Dites-nous ce que vous avez pensé de notre travail..."
+                      required></textarea>
+
+            <button type="submit" class="btn-primary">
+                Envoyer mon appréciation
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- MES ANCIENS AVIS -->
+
+    <section class="dashboard-card">
+
+        <h2>Mes appréciations précédentes</h2>
+
+        {% if avis %}
+
+            {% for appreciation in avis %}
+
+                <article class="previous-review">
+
+                    <div class="review-stars">
+                        {{ '★' * appreciation.note }}
+                        {{ '☆' * (5 - appreciation.note) }}
+                    </div>
+
+                    <p>{{ appreciation.commentaire }}</p>
+
+                    <small>{{ appreciation.date_avis }}</small>
+
+                </article>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="empty-message">
+                Vous n'avez pas encore publié d'appréciation.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+
+</main>
+
+
+<footer class="footer">
+
+    <h3>BDK SERVICES</h3>
+
+    <p>Votre satisfaction, notre priorité.</p>
+
+    <p>© 2026 BDK SERVICES. Tous droits réservés.</p>
+
+</footer>
+
+</body>
+</html>
